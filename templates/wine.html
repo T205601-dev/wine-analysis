@@ -11,124 +11,233 @@
     <div class="panel-body">
         <form method="GET" action="{{ url_for('wine_page.wine_list') }}" class="form-inline">
             <div class="form-group" style="margin-right: 15px;">
-                <label for="wine_type" style="margin-right: 5px; color: rgba(250,243,232,0.85);">酒类型</label>
-                <select class="form-control" id="wine_type" name="wine_type">
-                    <option value="" {% if request.args.get('wine_type') == '' or not request.args.get('wine_type') %}selected{% endif %}>全部</option>
-                    <option value="1" {% if request.args.get('wine_type') == '1' %}selected{% endif %}>红葡萄酒</option>
-                    <option value="0" {% if request.args.get('wine_type') == '0' %}selected{% endif %}>白葡萄酒</option>
+                <label style="margin-right: 5px; color: rgba(250,243,232,0.85);">酒类型</label>
+                <select class="form-control" name="wine_type">
+                    <option value="" {% if wine_type == '' %}selected{% endif %}>全部</option>
+                    <option value="1" {% if wine_type == '1' %}selected{% endif %}>红葡萄酒</option>
+                    <option value="0" {% if wine_type == '0' %}selected{% endif %}>白葡萄酒</option>
                 </select>
             </div>
             <div class="form-group" style="margin-right: 15px;">
-                <label for="quality" style="margin-right: 5px; color: rgba(250,243,232,0.85);">质量评分</label>
-                <select class="form-control" id="quality" name="quality">
-                    <option value="" {% if request.args.get('quality') == '' or not request.args.get('quality') %}selected{% endif %}>全部</option>
+                <label style="margin-right: 5px; color: rgba(250,243,232,0.85);">质量评分</label>
+                <select class="form-control" name="quality">
+                    <option value="" {% if quality == '' %}selected{% endif %}>全部</option>
                     {% for q in range(3, 10) %}
-                    <option value="{{ q }}" {% if request.args.get('quality') == q|string %}selected{% endif %}>{{ q }}</option>
+                    <option value="{{ q }}" {% if quality == q|string %}selected{% endif %}>{{ q }}</option>
                     {% endfor %}
                 </select>
             </div>
             <button type="submit" class="btn btn-wine">
                 <span class="glyphicon glyphicon-search"></span> 查询
             </button>
-            <a href="{{ url_for('wine_page.wine_list') }}" class="btn btn-default" style="background: rgba(255,255,255,0.1); border-color: rgba(212,175,55,0.3); color: #FAF3E8; margin-left: 8px;">
+            <a href="{{ url_for('wine_page.wine_list') }}" class="btn btn-default" style="background: rgba(255,255,255,0.15); border-color: rgba(212,175,55,0.3); color: #FAF3E8; margin-left: 8px;">
                 <span class="glyphicon glyphicon-refresh"></span> 重置
             </a>
         </form>
     </div>
 </div>
 
-<!-- 数据表格 -->
-<div class="glass-panel">
-    <div class="panel-heading">
-        <span class="glyphicon glyphicon-list text-gold"></span> 葡萄酒数据列表
-        <span class="badge" style="margin-left: 5px; background: #D4AF37; color: #2D1B2E;">{{ pagination.total if pagination else 0 }}</span>
-    </div>
-    <div class="table-responsive">
-        <table class="table table-wine">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>类型</th>
-                    <th>固定酸度</th>
-                    <th>挥发性酸度</th>
-                    <th>柠檬酸</th>
-                    <th>残糖</th>
-                    <th>氯化物</th>
-                    <th>游离SO2</th>
-                    <th>总SO2</th>
-                    <th>密度</th>
-                    <th>pH</th>
-                    <th>硫酸盐</th>
-                    <th>酒精度</th>
-                    <th>质量</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for wine in wines %}
-                <tr>
-                    <td>{{ wine.id }}</td>
-                    <td>
-                        {% if wine.wine_type == 1 %}
-                        <span class="label label-wine-red">红葡萄酒</span>
-                        {% else %}
-                        <span class="label label-wine-gold">白葡萄酒</span>
-                        {% endif %}
-                    </td>
-                    <td>{{ wine.fixed_acidity }}</td>
-                    <td>{{ wine.volatile_acidity }}</td>
-                    <td>{{ wine.citric_acid }}</td>
-                    <td>{{ wine.residual_sugar }}</td>
-                    <td>{{ wine.chlorides }}</td>
-                    <td>{{ wine.free_sulfur_dioxide }}</td>
-                    <td>{{ wine.total_sulfur_dioxide }}</td>
-                    <td>{{ wine.density }}</td>
-                    <td>{{ wine.pH }}</td>
-                    <td>{{ wine.sulphates }}</td>
-                    <td>{{ wine.alcohol }}</td>
-                    <td>
-                        <span class="label {% if wine.quality >= 7 %}label-wine-green{% elif wine.quality >= 5 %}label-wine-purple{% else %}label-wine-red{% endif %}">
-                            {{ wine.quality }}
-                        </span>
-                    </td>
-                </tr>
+<!-- 数据卡片 -->
+<div class="row">
+    {% for row in data %}
+    <div class="col-md-6">
+        <div class="wine-card">
+            <div class="wine-card-header">
+                <span class="wine-id">#{{ row[0] }}</span>
+                {% if row[1] == 1 %}
+                <span class="wine-type-tag wine-red">
+                    <span class="glyphicon glyphicon-glass"></span> 红葡萄酒
+                </span>
                 {% else %}
-                <tr>
-                    <td colspan="14" class="text-center" style="color: rgba(250,243,232,0.5); padding: 30px;">暂无数据</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                <span class="wine-type-tag wine-white">
+                    <span class="glyphicon glyphicon-glass"></span> 白葡萄酒
+                </span>
+                {% endif %}
+                <span class="wine-quality-badge {% if row[13] >= 7 %}quality-high{% elif row[13] >= 5 %}quality-mid{% else %}quality-low{% endif %}">
+                    {{ row[13] }}分
+                </span>
+            </div>
+            <div class="wine-card-body">
+                <div class="row wine-metrics">
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.2f"|format(row[2]) }}</div>
+                        <div class="metric-label">固定酸度</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.3f"|format(row[3]) }}</div>
+                        <div class="metric-label">挥发性酸度</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.3f"|format(row[4]) }}</div>
+                        <div class="metric-label">柠檬酸</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.2f"|format(row[5]) }}</div>
+                        <div class="metric-label">残糖</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.4f"|format(row[6]) }}</div>
+                        <div class="metric-label">氯化物</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.1f"|format(row[7]) }}</div>
+                        <div class="metric-label">游离SO₂</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.1f"|format(row[8]) }}</div>
+                        <div class="metric-label">总SO₂</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.5f"|format(row[9]) }}</div>
+                        <div class="metric-label">密度</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.2f"|format(row[10]) }}</div>
+                        <div class="metric-label">pH</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.3f"|format(row[11]) }}</div>
+                        <div class="metric-label">硫酸盐</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value">{{ "%.2f"|format(row[12]) }}</div>
+                        <div class="metric-label">酒精度</div>
+                    </div>
+                    <div class="col-xs-4 metric-item">
+                        <div class="metric-value quality-num">{{ row[13] }}</div>
+                        <div class="metric-label">质量评分</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+    {% else %}
+    <div class="col-md-12 text-center" style="padding: 50px; color: rgba(250,243,232,0.6);">
+        <span class="glyphicon glyphicon-inbox" style="font-size: 48px;"></span>
+        <p style="margin-top: 15px; font-size: 16px;">暂无数据</p>
+    </div>
+    {% endfor %}
 </div>
 
 <!-- 分页 -->
 {% if pagination and pagination.pages > 1 %}
-<nav aria-label="Page navigation" class="text-center">
+<nav aria-label="Page navigation" class="text-center" style="margin-top: 20px;">
     <ul class="pagination pagination-wine">
         {% if pagination.has_prev %}
-        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.prev_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">&laquo;</a></li>
+        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.prev_num, wine_type=wine_type, quality=quality) }}">&laquo;</a></li>
         {% else %}
         <li class="disabled"><span>&laquo;</span></li>
         {% endif %}
-
         {% for page_num in pagination.iter_pages(left_edge=2, left_current=2, right_current=3, right_edge=2) %}
             {% if page_num %}
                 {% if page_num == pagination.page %}
                 <li class="active"><span>{{ page_num }}</span></li>
                 {% else %}
-                <li><a href="{{ url_for('wine_page.wine_list', page=page_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">{{ page_num }}</a></li>
+                <li><a href="{{ url_for('wine_page.wine_list', page=page_num, wine_type=wine_type, quality=quality) }}">{{ page_num }}</a></li>
                 {% endif %}
             {% else %}
             <li class="disabled"><span>...</span></li>
             {% endif %}
         {% endfor %}
-
         {% if pagination.has_next %}
-        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.next_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">&raquo;</a></li>
+        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.next_num, wine_type=wine_type, quality=quality) }}">&raquo;</a></li>
         {% else %}
         <li class="disabled"><span>&raquo;</span></li>
         {% endif %}
     </ul>
 </nav>
 {% endif %}
+
+<style>
+.wine-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.wine-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    border-color: rgba(212,175,55,0.3);
+}
+.wine-card-header {
+    background: linear-gradient(135deg, rgba(114,47,55,0.6), rgba(45,27,46,0.6));
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.wine-id {
+    color: rgba(250,243,232,0.5);
+    font-size: 13px;
+}
+.wine-type-tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.wine-type-tag.wine-red {
+    background: rgba(155,35,53,0.5);
+    color: #FFB3B3;
+}
+.wine-type-tag.wine-white {
+    background: rgba(212,175,55,0.3);
+    color: #FFE082;
+}
+.wine-quality-badge {
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.quality-high {
+    background: rgba(76,175,80,0.3);
+    color: #A5D6A7;
+}
+.quality-mid {
+    background: rgba(212,175,55,0.3);
+    color: #FFE082;
+}
+.quality-low {
+    background: rgba(244,67,54,0.3);
+    color: #FFCDD2;
+}
+.wine-card-body {
+    padding: 15px;
+}
+.wine-metrics {
+    margin: 0;
+}
+.metric-item {
+    text-align: center;
+    padding: 8px 4px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.metric-item:nth-child(3n) {
+    border-right: none;
+}
+.metric-item:nth-last-child(-n+3) {
+    border-bottom: none;
+}
+.metric-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #FAF3E8;
+}
+.metric-value.quality-num {
+    color: #D4AF37;
+    font-size: 18px;
+}
+.metric-label {
+    font-size: 11px;
+    color: rgba(250,243,232,0.5);
+    margin-top: 2px;
+}
+</style>
 {% endblock %}
