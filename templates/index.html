@@ -3,43 +3,58 @@
 {% block title %}首页 - 葡萄酒分析{% endblock %}
 
 {% block content %}
+<!-- Banner -->
+<div class="banner-hero">
+    <img src="{{ url_for('static', filename='images/wine-hero.jpg') }}" alt="wine banner">
+    <div class="banner-overlay">
+        <div class="banner-title">葡萄酒分析平台</div>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
 <div class="row">
     <div class="col-md-2 col-sm-4 col-xs-6">
         <div class="stat-card">
+            <div class="icon-gold"><span class="glyphicon glyphicon-list-alt"></span></div>
             <div class="number">{{ total }}</div>
             <div class="label-text">总样本数</div>
         </div>
     </div>
     <div class="col-md-2 col-sm-4 col-xs-6">
         <div class="stat-card">
-            <div class="number" style="color:#d9534f;">{{ red_count }}</div>
+            <div class="icon-gold"><span class="glyphicon glyphicon-glass"></span></div>
+            <div class="number">{{ red_count }}</div>
             <div class="label-text">红葡萄酒</div>
         </div>
     </div>
     <div class="col-md-2 col-sm-4 col-xs-6">
         <div class="stat-card">
-            <div class="number" style="color:#f0ad4e;">{{ white_count }}</div>
+            <div class="icon-gold"><span class="glyphicon glyphicon-tint"></span></div>
+            <div class="number">{{ white_count }}</div>
             <div class="label-text">白葡萄酒</div>
         </div>
     </div>
     <div class="col-md-2 col-sm-4 col-xs-6">
         <div class="stat-card">
-            <div class="number" style="color:#5cb85c;">{{ avg_quality }}</div>
+            <div class="icon-gold"><span class="glyphicon glyphicon-star"></span></div>
+            <div class="number">{{ avg_quality }}</div>
             <div class="label-text">平均质量</div>
         </div>
     </div>
     <div class="col-md-2 col-sm-4 col-xs-6">
         <div class="stat-card">
-            <div class="number" style="color:#5bc0de;">{{ pred_count }}</div>
+            <div class="icon-gold"><span class="glyphicon glyphicon-stats"></span></div>
+            <div class="number">{{ pred_count }}</div>
             <div class="label-text">预测次数</div>
         </div>
     </div>
 </div>
 
+<!-- 质量分布图表 -->
 <div class="row">
     <div class="col-md-12">
         <div class="chart-container">
-            <h4 class="text-center">质量分布</h4>
+            <h4 class="text-center"><span class="glyphicon glyphicon-signal text-gold"></span> 质量分布</h4>
             <div id="qualityChart" style="width: 100%; height: 400px;"></div>
         </div>
     </div>
@@ -50,7 +65,7 @@
 <script>
     var qualityChart = echarts.init(document.getElementById('qualityChart'));
     var qualityData = {{ quality_data | tojson }};
-    
+
     var option = {
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
         grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
@@ -59,23 +74,29 @@
             data: qualityData.map(function(item) { return item.quality; }),
             name: '质量评分',
             nameLocation: 'middle',
-            nameGap: 30
+            nameGap: 30,
+            axisLine: { lineStyle: { color: 'rgba(250,243,232,0.3)' } },
+            axisLabel: { color: '#FAF3E8' }
         },
         yAxis: {
             type: 'value',
             name: '样本数量',
             nameLocation: 'middle',
-            nameGap: 50
+            nameGap: 50,
+            axisLine: { lineStyle: { color: 'rgba(250,243,232,0.3)' } },
+            axisLabel: { color: '#FAF3E8' },
+            splitLine: { lineStyle: { color: 'rgba(250,243,232,0.08)' } }
         },
         series: [{
             data: qualityData.map(function(item) { return item.count; }),
             type: 'bar',
             itemStyle: {
                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                    { offset: 0, color: '#83bff6' },
-                    { offset: 0.5, color: '#188df0' },
-                    { offset: 1, color: '#188df0' }
-                ])
+                    { offset: 0, color: '#D4AF37' },
+                    { offset: 0.5, color: '#722F37' },
+                    { offset: 1, color: '#2D1B2E' }
+                ]),
+                borderRadius: [6, 6, 0, 0]
             },
             barWidth: '60%'
         }]

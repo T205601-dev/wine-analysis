@@ -10,54 +10,129 @@
     <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: url('{{ url_for('static', filename='images/wine-hero.jpg') }}') no-repeat center center fixed;
+            background-size: cover;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(45, 27, 46, 0.6);
+            z-index: -1;
         }
         .login-box {
-            background: #fff;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            padding: 45px;
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
         }
         .login-title {
             text-align: center;
-            margin-bottom: 30px;
-            color: #333;
+            margin-bottom: 35px;
         }
         .login-title h2 {
             margin-top: 0;
             font-weight: bold;
+            color: #FAF3E8;
+            font-size: 26px;
+        }
+        .login-title .gold-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #D4AF37, #B8960B);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        .login-title p {
+            color: rgba(250, 243, 232, 0.7);
+            font-size: 14px;
         }
         .form-group label {
             font-weight: normal;
-            color: #555;
+            color: rgba(250, 243, 232, 0.85);
+            font-size: 14px;
+        }
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #FAF3E8;
+            border-radius: 10px;
+            height: 44px;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            color: #FAF3E8;
+        }
+        .form-control::placeholder {
+            color: rgba(250, 243, 232, 0.4);
         }
         .btn-login {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             font-size: 16px;
-            background-color: #337ab7;
-            border-color: #2e6da4;
+            background: linear-gradient(135deg, #722F37, #9B2335);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
         }
         .btn-login:hover {
-            background-color: #286090;
-            border-color: #204d74;
+            background: linear-gradient(135deg, #9B2335, #722F37);
+            box-shadow: 0 4px 20px rgba(114, 47, 55, 0.5);
+            color: white;
         }
         .alert-danger {
             margin-top: 15px;
+            background: rgba(155, 35, 53, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #FAF3E8;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(250, 243, 232, 0.6);
+        }
+        .register-link a {
+            color: #D4AF37;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .register-link a:hover {
+            color: #E5C04A;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+        .wine-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid #D4AF37;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
         }
     </style>
 </head>
 <body>
     <div class="login-box">
         <div class="login-title">
+            <img src="{{ url_for('static', filename='images/wine-icon.jpg') }}" class="wine-icon" alt="wine icon">
             <h2>葡萄酒质量分析系统</h2>
-            <p class="text-muted">请登录您的账户</p>
+            <div class="gold-line"></div>
+            <p>请登录您的账户</p>
         </div>
         <form method="POST" action="{{ url_for('login_page.login') }}">
             <div class="form-group">
@@ -68,7 +143,7 @@
                 <label for="password">密码</label>
                 <input type="password" class="form-control" id="password" name="pwd" placeholder="请输入密码" required>
             </div>
-            <button type="submit" class="btn btn-primary btn-login">登录</button>
+            <button type="submit" class="btn btn-login">登录</button>
             {% if error %}
             <div class="alert alert-danger" role="alert">
                 <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
@@ -76,7 +151,7 @@
             </div>
             {% endif %}
         </form>
-        <div class="text-center" style="margin-top: 15px;">
+        <div class="register-link">
             还没有账户？<a href="{{ url_for('login_page.register') }}">立即注册</a>
         </div>
     </div>

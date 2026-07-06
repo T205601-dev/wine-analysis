@@ -3,59 +3,52 @@
 {% block title %}模型训练 - 葡萄酒分析{% endblock %}
 
 {% block content %}
+<!-- 模型卡片 -->
 <div class="row">
     <div class="col-md-4">
-        <div class="panel panel-default">
-            <div class="panel-heading text-center">
-                <strong>逻辑回归 (LR)</strong>
-            </div>
-            <div class="panel-body text-center">
-                {% if lr_acc is defined and lr_acc is not none %}
-                <div style="font-size: 36px; font-weight: bold; color: #5cb85c;">{{ '%.4f'|format(lr_acc|default(0)) }}</div>
-                <div class="text-muted">准确率</div>
-                {% else %}
-                <div style="font-size: 24px; color: #999;">未训练</div>
-                {% endif %}
-            </div>
+        <div class="stat-card card-hover">
+            <div class="icon-gold"><span class="glyphicon glyphicon-scale"></span></div>
+            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">逻辑回归 (LR)</div>
+            {% if lr_acc is defined and lr_acc is not none %}
+            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ '%.4f'|format(lr_acc|default(0)) }}</div>
+            <div class="label-text">准确率</div>
+            {% else %}
+            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            {% endif %}
         </div>
     </div>
     <div class="col-md-4">
-        <div class="panel panel-default">
-            <div class="panel-heading text-center">
-                <strong>决策树回归 (DT-R)</strong>
-            </div>
-            <div class="panel-body text-center">
-                {% if dtr_acc is defined and dtr_acc is not none %}
-                <div style="font-size: 36px; font-weight: bold; color: #f0ad4e;">{{ "%.4f"|format(dtr_acc|default(0)) }}</div>
-                <div class="text-muted">R² 得分</div>
-                {% else %}
-                <div style="font-size: 24px; color: #999;">未训练</div>
-                {% endif %}
-            </div>
+        <div class="stat-card card-hover">
+            <div class="icon-gold"><span class="glyphicon glyphicon-tree-deciduous"></span></div>
+            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">决策树回归 (DT-R)</div>
+            {% if dtr_acc is defined and dtr_acc is not none %}
+            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(dtr_acc|default(0)) }}</div>
+            <div class="label-text">R² 得分</div>
+            {% else %}
+            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            {% endif %}
         </div>
     </div>
     <div class="col-md-4">
-        <div class="panel panel-default">
-            <div class="panel-heading text-center">
-                <strong>随机森林回归 (RF-R)</strong>
-            </div>
-            <div class="panel-body text-center">
-                {% if rfr_acc is defined and rfr_acc is not none %}
-                <div style="font-size: 36px; font-weight: bold; color: #d9534f;">{{ "%.4f"|format(rfr_acc|default(0)) }}</div>
-                <div class="text-muted">R² 得分</div>
-                {% else %}
-                <div style="font-size: 24px; color: #999;">未训练</div>
-                {% endif %}
-            </div>
+        <div class="stat-card card-hover">
+            <div class="icon-gold"><span class="glyphicon glyphicon-grain"></span></div>
+            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">随机森林回归 (RF-R)</div>
+            {% if rfr_acc is defined and rfr_acc is not none %}
+            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(rfr_acc|default(0)) }}</div>
+            <div class="label-text">R² 得分</div>
+            {% else %}
+            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            {% endif %}
         </div>
     </div>
 </div>
 
+<!-- 训练表单与指标 -->
 <div class="row">
     <div class="col-md-6">
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-cog"></span> 模型训练
+                <span class="glyphicon glyphicon-cog text-gold"></span> 模型训练
             </div>
             <div class="panel-body">
                 <form method="POST" action="{{ url_for('train_page.train') }}">
@@ -67,7 +60,7 @@
                             <option value="rfr">随机森林回归 (RF-R)</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">
+                    <button type="submit" class="btn btn-gold btn-block">
                         <span class="glyphicon glyphicon-play"></span> 开始训练
                     </button>
                 </form>
@@ -76,12 +69,12 @@
     </div>
     <div class="col-md-6">
         {% if metrics %}
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-stats"></span> 训练结果
+                <span class="glyphicon glyphicon-stats text-gold"></span> 训练结果
             </div>
             <div class="panel-body">
-                <table class="table table-bordered">
+                <table class="table table-wine">
                     <tr>
                         <th>MAE</th>
                         <td>{{ "%.4f"|format(metrics.mae) }}</td>
@@ -96,24 +89,24 @@
                     </tr>
                     <tr>
                         <th>R²</th>
-                        <td><span class="label label-success">{{ "%.4f"|format(metrics.r2) }}</span></td>
+                        <td><span class="label label-wine-green">{{ "%.4f"|format(metrics.r2) }}</span></td>
                     </tr>
                 </table>
             </div>
         </div>
         {% else %}
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-info-sign"></span> 训练说明
+                <span class="glyphicon glyphicon-info-sign text-gold"></span> 训练说明
             </div>
             <div class="panel-body">
-                <p>选择模型后点击"开始训练"按钮进行训练。</p>
-                <p>训练完成后将显示评估指标：</p>
-                <ul>
-                    <li><strong>MAE</strong>：平均绝对误差</li>
-                    <li><strong>MSE</strong>：均方误差</li>
-                    <li><strong>RMSE</strong>：均方根误差</li>
-                    <li><strong>R²</strong>：决定系数</li>
+                <p style="color: rgba(250,243,232,0.85);">选择模型后点击"开始训练"按钮进行训练。</p>
+                <p style="color: #D4AF37;">训练完成后将显示评估指标：</p>
+                <ul style="color: rgba(250,243,232,0.85);">
+                    <li><strong style="color: #D4AF37;">MAE</strong>：平均绝对误差</li>
+                    <li><strong style="color: #D4AF37;">MSE</strong>：均方误差</li>
+                    <li><strong style="color: #D4AF37;">RMSE</strong>：均方根误差</li>
+                    <li><strong style="color: #D4AF37;">R²</strong>：决定系数</li>
                 </ul>
             </div>
         </div>
@@ -121,13 +114,14 @@
     </div>
 </div>
 
-<div class="panel panel-default">
+<!-- 训练数据表格 -->
+<div class="glass-panel">
     <div class="panel-heading">
-        <span class="glyphicon glyphicon-list"></span> 训练数据
-        <span class="badge" style="margin-left: 5px;">{{ pagination.total if pagination else 0 }}</span>
+        <span class="glyphicon glyphicon-list text-gold"></span> 训练数据
+        <span class="badge" style="margin-left: 5px; background: #D4AF37; color: #2D1B2E;">{{ pagination.total if pagination else 0 }}</span>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped table-hover table-bordered">
+        <table class="table table-wine">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -152,9 +146,9 @@
                     <td>{{ wine.id }}</td>
                     <td>
                         {% if wine.wine_type == 1 %}
-                        <span class="label label-danger">红葡萄酒</span>
+                        <span class="label label-wine-red">红葡萄酒</span>
                         {% else %}
-                        <span class="label label-warning">白葡萄酒</span>
+                        <span class="label label-wine-gold">白葡萄酒</span>
                         {% endif %}
                     </td>
                     <td>{{ wine.fixed_acidity }}</td>
@@ -168,11 +162,11 @@
                     <td>{{ wine.pH }}</td>
                     <td>{{ wine.sulphates }}</td>
                     <td>{{ wine.alcohol }}</td>
-                    <td>{{ wine.quality }}</td>
+                    <td><span class="label label-wine-purple">{{ wine.quality }}</span></td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="14" class="text-center text-muted">暂无数据</td>
+                    <td colspan="14" class="text-center" style="color: rgba(250,243,232,0.5); padding: 30px;">暂无数据</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -180,9 +174,10 @@
     </div>
 </div>
 
+<!-- 分页 -->
 {% if pagination and pagination.pages > 1 %}
 <nav aria-label="Page navigation" class="text-center">
-    <ul class="pagination">
+    <ul class="pagination pagination-wine">
         {% if pagination.has_prev %}
         <li><a href="{{ url_for('train_page.train', page=pagination.prev_num) }}">&laquo;</a></li>
         {% else %}

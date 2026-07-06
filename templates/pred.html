@@ -4,10 +4,11 @@
 
 {% block content %}
 <div class="row">
+    <!-- 左侧输入区域 -->
     <div class="col-md-5">
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-edit"></span> 输入参数
+                <span class="glyphicon glyphicon-edit text-gold"></span> 输入参数
             </div>
             <div class="panel-body">
                 <form method="POST" action="{{ url_for('pred_page.pred') }}">
@@ -66,7 +67,7 @@
                         <label for="real_quality">实际质量（可选）</label>
                         <input type="number" step="1" min="0" max="10" class="form-control" id="real_quality" name="real_quality" placeholder="输入实际质量用于对比">
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">
+                    <button type="submit" class="btn btn-wine btn-block">
                         <span class="glyphicon glyphicon-stats"></span> 开始预测
                     </button>
                 </form>
@@ -74,43 +75,44 @@
         </div>
     </div>
 
+    <!-- 右侧结果区域 -->
     <div class="col-md-7">
         {% if result is defined and result is not none %}
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-check"></span> 预测结果
+                <span class="glyphicon glyphicon-check text-gold"></span> 预测结果
             </div>
             <div class="panel-body text-center">
-                <h3>预测质量评分</h3>
-                <div style="font-size: 72px; font-weight: bold; color: #337ab7; margin: 20px 0;">
-                    {{ result }}
+                <h3 style="color: #D4AF37; margin-bottom: 20px;">预测质量评分</h3>
+                <div class="result-badge" style="width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #722F37, #9B2335); border: 3px solid #D4AF37; box-shadow: 0 8px 32px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <span style="font-size: 56px; font-weight: bold; color: #FAF3E8;">{{ result }}</span>
                 </div>
                 <div style="font-size: 20px; margin-bottom: 20px;">
-                    {% if result is defined and result <= 4 %}
-                    <span class="label label-danger" style="font-size: 18px;">差</span>
-                    {% elif result is defined and result <= 6 %}
-                    <span class="label label-warning" style="font-size: 18px;">中</span>
-                    {% elif result is defined and false %}
-                    <span class="label label-success" style="font-size: 18px;">优</span>
+                    {% if result <= 4 %}
+                    <span class="label" style="font-size: 18px; background: linear-gradient(135deg, #9B2335, #722F37); padding: 8px 20px; border-radius: 20px;">差</span>
+                    {% elif result <= 6 %}
+                    <span class="label" style="font-size: 18px; background: linear-gradient(135deg, #D4AF37, #B8960B); color: #2D1B2E; padding: 8px 20px; border-radius: 20px;">中</span>
+                    {% else %}
+                    <span class="label" style="font-size: 18px; background: linear-gradient(135deg, #5cb85c, #4cae4c); padding: 8px 20px; border-radius: 20px;">优</span>
                     {% endif %}
                 </div>
 
                 {% if real_quality is defined and real_quality is not none %}
                 <hr>
-                <h4>对比分析</h4>
-                <table class="table table-bordered" style="max-width: 400px; margin: 0 auto;">
+                <h4 style="color: #D4AF37;">对比分析</h4>
+                <table class="table table-wine" style="max-width: 400px; margin: 0 auto;">
                     <tr>
                         <th>预测质量</th>
-                        <td><span class="label label-primary">{{ result }}</span></td>
+                        <td><span class="label label-wine-purple">{{ result }}</span></td>
                     </tr>
                     <tr>
                         <th>实际质量</th>
-                        <td><span class="label label-info">{{ real_quality }}</span></td>
+                        <td><span class="label label-wine-gold">{{ real_quality }}</span></td>
                     </tr>
                     <tr>
                         <th>误差</th>
                         <td>
-                            <span class="label {% if (result - real_quality)|abs <= 1 %}label-success{% elif (result - real_quality)|abs <= 2 %}label-warning{% elif result is defined %}label-danger{% endif %}">
+                            <span class="label {% if (result - real_quality)|abs <= 1 %}label-wine-green{% elif (result - real_quality)|abs <= 2 %}label-wine-gold{% else %}label-wine-red{% endif %}">
                                 {{ (result - real_quality)|abs }}
                             </span>
                         </td>
@@ -120,19 +122,19 @@
             </div>
         </div>
         {% elif result is defined %}
-        <div class="panel panel-default">
+        <div class="glass-panel">
             <div class="panel-heading">
-                <span class="glyphicon glyphicon-info-sign"></span> 使用说明
+                <span class="glyphicon glyphicon-info-sign text-gold"></span> 使用说明
             </div>
             <div class="panel-body">
-                <p>请在左侧填写葡萄酒的各项理化指标，点击"开始预测"按钮获取质量评分。</p>
-                <p>质量等级说明：</p>
-                <ul>
-                    <li><span class="label label-danger">差</span>：评分 3-4</li>
-                    <li><span class="label label-warning">中</span>：评分 5-6</li>
-                    <li><span class="label label-success">优</span>：评分 7-10</li>
+                <p style="color: rgba(250,243,232,0.85);">请在左侧填写葡萄酒的各项理化指标，点击"开始预测"按钮获取质量评分。</p>
+                <p style="color: #D4AF37;">质量等级说明：</p>
+                <ul style="color: rgba(250,243,232,0.85);">
+                    <li><span class="label" style="background: linear-gradient(135deg, #9B2335, #722F37); padding: 4px 12px;">差</span>：评分 3-4</li>
+                    <li style="margin-top: 8px;"><span class="label" style="background: linear-gradient(135deg, #D4AF37, #B8960B); color: #2D1B2E; padding: 4px 12px;">中</span>：评分 5-6</li>
+                    <li style="margin-top: 8px;"><span class="label" style="background: linear-gradient(135deg, #5cb85c, #4cae4c); padding: 4px 12px;">优</span>：评分 7-10</li>
                 </ul>
-                <p class="text-muted">提示：您可以输入实际质量用于对比模型预测效果。</p>
+                <p class="text-muted-wine">提示：您可以输入实际质量用于对比模型预测效果。</p>
             </div>
         </div>
         {% endif %}
