@@ -8,7 +8,7 @@
     <div class="col-md-4">
         <div class="stat-card card-hover">
             <div class="icon-gold"><span class="glyphicon glyphicon-scale"></span></div>
-            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">逻辑回归 (LR)</div>
+            <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">逻辑回归 (LR)</div>
             {% if lr_acc is defined and lr_acc is not none %}
             <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ '%.4f'|format(lr_acc|default(0)) }}</div>
             <div class="label-text">准确率</div>
@@ -20,7 +20,7 @@
     <div class="col-md-4">
         <div class="stat-card card-hover">
             <div class="icon-gold"><span class="glyphicon glyphicon-tree-deciduous"></span></div>
-            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">决策树回归 (DT-R)</div>
+            <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">决策树回归 (DT-R)</div>
             {% if dtr_acc is defined and dtr_acc is not none %}
             <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(dtr_acc|default(0)) }}</div>
             <div class="label-text">R² 得分</div>
@@ -32,7 +32,7 @@
     <div class="col-md-4">
         <div class="stat-card card-hover">
             <div class="icon-gold"><span class="glyphicon glyphicon-grain"></span></div>
-            <div style="font-size: 18px; font-weight: bold; color: #FAF3E8; margin-bottom: 10px;">随机森林回归 (RF-R)</div>
+            <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">随机森林回归 (RF-R)</div>
             {% if rfr_acc is defined and rfr_acc is not none %}
             <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(rfr_acc|default(0)) }}</div>
             <div class="label-text">R² 得分</div>

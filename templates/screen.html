@@ -9,9 +9,9 @@
     <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
     <style>
         body {
-            background: url('{{ url_for('static', filename='images/wine-bg.jpg') }}') no-repeat center center fixed;
+            
             background-size: cover;
-            color: #FAF3E8;
+            color: #2D3748;
             font-family: "Microsoft YaHei", sans-serif;
             overflow-x: hidden;
         }
@@ -34,7 +34,7 @@
             font-size: 28px;
             font-weight: bold;
             letter-spacing: 4px;
-            color: #D4AF37;
+            color: #52B788;
             text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
             display: flex;
             align-items: center;
@@ -45,7 +45,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            border: 2px solid #D4AF37;
+            border: 2px solid #52B788;
         }
         .metric-card {
             background: rgba(114, 47, 55, 0.3);
@@ -67,7 +67,7 @@
         .metric-card .number {
             font-size: 28px;
             font-weight: bold;
-            color: #D4AF37;
+            color: #52B788;
         }
         .metric-card .label-text {
             color: rgba(250, 243, 232, 0.7);
@@ -85,12 +85,12 @@
             box-shadow: 0 4px 16px rgba(0,0,0,0.3);
         }
         .chart-title {
-            color: #D4AF37;
+            color: #52B788;
             font-size: 15px;
             font-weight: bold;
             margin-bottom: 8px;
             padding-left: 8px;
-            border-left: 3px solid #D4AF37;
+            border-left: 3px solid #52B788;
         }
         .data-table {
             width: 100%;
@@ -98,7 +98,7 @@
         }
         .data-table th {
             background: rgba(114, 47, 55, 0.5);
-            color: #D4AF37;
+            color: #52B788;
             padding: 8px;
             border: 1px solid rgba(212, 175, 55, 0.2);
         }
@@ -206,7 +206,7 @@
                                         {% endif %}
                                     </td>
                                     <td>{{ pred.alcohol }}</td>
-                                    <td><span style="color:#D4AF37;">{{ pred.pred_quality }}</span></td>
+                                    <td><span style="color:#52B788;">{{ pred.pred_quality }}</span></td>
                                     <td>
                                         {% if pred.real_quality is not none %}
                                         {{ pred.real_quality }}
@@ -283,12 +283,12 @@
             xAxis: {
                 type: 'category',
                 data: {{ quality_x | tojson }},
-                axisLine: { lineStyle: { color: '#D4AF37' } },
+                axisLine: { lineStyle: { color: '#52B788' } },
                 axisLabel: { color: '#FAF3E8', fontSize: 11 }
             },
             yAxis: {
                 type: 'value',
-                axisLine: { lineStyle: { color: '#D4AF37' } },
+                axisLine: { lineStyle: { color: '#52B788' } },
                 splitLine: { lineStyle: { color: 'rgba(212,175,55,0.1)' } },
                 axisLabel: { color: '#FAF3E8', fontSize: 11 }
             },
@@ -297,8 +297,8 @@
                 type: 'bar',
                 itemStyle: {
                     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                        { offset: 0, color: '#D4AF37' },
-                        { offset: 1, color: '#722F37' }
+                        { offset: 0, color: '#52B788' },
+                        { offset: 1, color: '#2D6A4F' }
                     ]),
                     borderRadius: [4, 4, 0, 0]
                 },
@@ -318,8 +318,8 @@
                 label: { color: '#FAF3E8', fontSize: 12 },
                 itemStyle: {
                     color: function(params) {
-                        var colors = ['#D4AF37', '#9B2335'];
-                        return colors[params.dataIndex] || '#722F37';
+                        var colors = ['#52B788', '#74C69D'];
+                        return colors[params.dataIndex] || '#2D6A4F';
                     }
                 }
             }]
@@ -333,12 +333,12 @@
                 xAxis: {
                     type: 'category',
                     data: xData,
-                    axisLine: { lineStyle: { color: '#D4AF37' } },
+                    axisLine: { lineStyle: { color: '#52B788' } },
                     axisLabel: { color: '#FAF3E8', fontSize: 10, interval: 'auto' }
                 },
                 yAxis: {
                     type: 'value',
-                    axisLine: { lineStyle: { color: '#D4AF37' } },
+                    axisLine: { lineStyle: { color: '#52B788' } },
                     splitLine: { lineStyle: { color: 'rgba(212,175,55,0.08)' } },
                     axisLabel: { color: '#FAF3E8', fontSize: 10 }
                 },
@@ -346,7 +346,7 @@
                     data: yData,
                     type: 'bar',
                     itemStyle: {
-                        color: color || '#D4AF37',
+                        color: color || '#52B788',
                         borderRadius: [3, 3, 0, 0]
                     },
                     barWidth: '60%'
@@ -355,8 +355,8 @@
             return chart;
         }
 
-        createBarChart('faChart', {{ fa_x | tojson }}, {{ fa_y | tojson }}, '#D4AF37');
-        createBarChart('vaChart', {{ va_x | tojson }}, {{ va_y | tojson }}, '#9B2335');
+        createBarChart('faChart', {{ fa_x | tojson }}, {{ fa_y | tojson }}, '#52B788');
+        createBarChart('vaChart', {{ va_x | tojson }}, {{ va_y | tojson }}, '#74C69D');
         createBarChart('caChart', {{ ca_x | tojson }}, {{ ca_y | tojson }}, '#feca57');
         createBarChart('rsChart', {{ rs_x | tojson }}, {{ rs_y | tojson }}, '#48dbfb');
         createBarChart('clChart', {{ cl_x | tojson }}, {{ cl_y | tojson }}, '#ff9ff3');
