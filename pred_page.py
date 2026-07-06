@@ -5,7 +5,6 @@ from settings import db
 from sqlalchemy import func
 import pickle
 import os
-import numpy as np
 
 pred_page = Blueprint('pred_page', __name__)
 MODEL_DIR = os.path.join(os.path.dirname(__file__), 'models_saved')
@@ -16,27 +15,28 @@ def pred():
         return redirect('/login.html')
 
     if request.method == 'GET':
-        # 随机取一条作为示例
         sample = Wine.query.order_by(func.rand() if 'mysql' in str(db.engine.url) else func.random()).first()
-        return render_template('pred.html', name=session['name'], sample=sample)
+        return render_template('pred.html', name=session['name'], sample=sample, result=None)
 
     # POST预测
     try:
-        wine_type = int(request.form['wine_type'])
+        form_data = request.form
+        wine_type = int(form_data['wine_type'])
         features = [
-            float(request.form['fixed_acidity']),
-            float(request.form['volatile_acidity']),
-            float(request.form['citric_acid']),
-            float(request.form['residual_sugar']),
-            float(request.form['chlorides']),
-            float(request.form['free_sulfur_dioxide']),
-            float(request.form['total_sulfur_dioxide']),
-            float(request.form['density']),
-            float(request.form['pH']),
-            float(request.form['sulphates']),
-            float(request.form['alcohol']),
+            float(form_data['fixed_acidity']),
+            float(form_data['volatile_acidity']),
+            float(form_data['citric_acid']),
+            float(form_data['residual_sugar']),
+            float(form_data['chlorides']),
+            float(form_data['free_sulfur_dioxide']),
+            float(form_data['total_sulfur_dioxide']),
+            float(form_data['density']),
+            float(form_data['pH']),
+            float(form_data['sulphates']),
+            float(form_data['alcohol']),
         ]
-        real_quality = int(request.form.get('real_quality', 0))
+        real_quality_str = form_data.get('real_quality', '')
+        real_quality = int(real_quality_str) if real_quality_str else None
 
         model_file = os.path.join(MODEL_DIR, 'RF-R_model.pkl')
         if os.path.exists(model_file):
@@ -44,22 +44,23 @@ def pred():
                 model = pickle.load(f)
             pred_quality = int(round(model.predict([features + [wine_type]])[0]))
         else:
-            pred_quality = 5  # 默认
+            pred_quality = 5
 
-        p = Prediction(
-            wine_type=wine_type, fixed_acidity=features[0],
-            volatile_acidity=features[1], citric_acid=features[2],
-            residual_sugar=features[3], chlorides=features[4],
-            free_sulfur_dioxide=features[5], total_sulfur_dioxide=features[6],
-            density=features[7], pH=features[8], sulphates=features[9],
-            alcohol=features[10], predict_quality=pred_quality,
-            real_quality=real_quality
-        )
-        db.session.add(p)
-        db.session.commit()
+        if real_quality is not None:
+            p = Prediction(
+                wine_type=wine_type, fixed_acidity=features[0],
+                volatile_acidity=features[1], citric_acid=features[2],
+                residual_sugar=features[3], chlorides=features[4],
+                free_sulfur_dioxide=features[5], total_sulfur_dioxide=features[6],
+                density=features[7], pH=features[8], sulphates=features[9],
+                alcohol=features[10], predict_quality=pred_quality,
+                real_quality=real_quality
+            )
+            db.session.add(p)
+            db.session.commit()
 
         return render_template('pred.html', name=session['name'],
                                result=pred_quality, real_quality=real_quality,
-                               form_data=request.form)
+                               form_data=form_data)
     except Exception as e:
-        return render_template('pred.html', name=session['name'], error=str(e))
+        return render_template('pred.html', name=session['name'], error=str(e), form_data=request.form)
