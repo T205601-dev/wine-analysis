@@ -10,10 +10,10 @@
             <div class="icon-gold"><span class="glyphicon glyphicon-scale"></span></div>
             <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">逻辑回归 (LR)</div>
             {% if lr_acc is defined and lr_acc is not none %}
-            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ '%.4f'|format(lr_acc|default(0)) }}</div>
+            <div style="font-size: 36px; font-weight: bold; color: #2D6A4F;">{{ '%.4f'|format(lr_acc|default(0)) }}</div>
             <div class="label-text">准确率</div>
             {% else %}
-            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            <div style="font-size: 24px; color: #718096;">未训练</div>
             {% endif %}
         </div>
     </div>
@@ -22,10 +22,10 @@
             <div class="icon-gold"><span class="glyphicon glyphicon-tree-deciduous"></span></div>
             <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">决策树回归 (DT-R)</div>
             {% if dtr_acc is defined and dtr_acc is not none %}
-            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(dtr_acc|default(0)) }}</div>
+            <div style="font-size: 36px; font-weight: bold; color: #2D6A4F;">{{ "%.4f"|format(dtr_acc|default(0)) }}</div>
             <div class="label-text">R² 得分</div>
             {% else %}
-            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            <div style="font-size: 24px; color: #718096;">未训练</div>
             {% endif %}
         </div>
     </div>
@@ -34,10 +34,10 @@
             <div class="icon-gold"><span class="glyphicon glyphicon-grain"></span></div>
             <div style="font-size: 18px; font-weight: bold; color: #2D6A4F; margin-bottom: 10px;">随机森林回归 (RF-R)</div>
             {% if rfr_acc is defined and rfr_acc is not none %}
-            <div style="font-size: 36px; font-weight: bold; color: #D4AF37;">{{ "%.4f"|format(rfr_acc|default(0)) }}</div>
+            <div style="font-size: 36px; font-weight: bold; color: #2D6A4F;">{{ "%.4f"|format(rfr_acc|default(0)) }}</div>
             <div class="label-text">R² 得分</div>
             {% else %}
-            <div style="font-size: 24px; color: rgba(250,243,232,0.5);">未训练</div>
+            <div style="font-size: 24px; color: #718096;">未训练</div>
             {% endif %}
         </div>
     </div>
@@ -100,13 +100,13 @@
                 <span class="glyphicon glyphicon-info-sign text-gold"></span> 训练说明
             </div>
             <div class="panel-body">
-                <p style="color: rgba(250,243,232,0.85);">选择模型后点击"开始训练"按钮进行训练。</p>
-                <p style="color: #D4AF37;">训练完成后将显示评估指标：</p>
-                <ul style="color: rgba(250,243,232,0.85);">
-                    <li><strong style="color: #D4AF37;">MAE</strong>：平均绝对误差</li>
-                    <li><strong style="color: #D4AF37;">MSE</strong>：均方误差</li>
-                    <li><strong style="color: #D4AF37;">RMSE</strong>：均方根误差</li>
-                    <li><strong style="color: #D4AF37;">R²</strong>：决定系数</li>
+                <p style="color: #4A5568;">选择模型后点击"开始训练"按钮进行训练。</p>
+                <p style="color: #2D6A4F;">训练完成后将显示评估指标：</p>
+                <ul style="color: #4A5568;">
+                    <li><strong style="color: #2D6A4F;">MAE</strong>：平均绝对误差</li>
+                    <li><strong style="color: #2D6A4F;">MSE</strong>：均方误差</li>
+                    <li><strong style="color: #2D6A4F;">RMSE</strong>：均方根误差</li>
+                    <li><strong style="color: #2D6A4F;">R²</strong>：决定系数</li>
                 </ul>
             </div>
         </div>
@@ -118,7 +118,7 @@
 <div class="glass-panel">
     <div class="panel-heading">
         <span class="glyphicon glyphicon-list text-gold"></span> 训练数据
-        <span class="badge" style="margin-left: 5px; background: #D4AF37; color: #2D1B2E;">{{ pagination.total if pagination else 0 }}</span>
+        <span class="badge" style="margin-left: 5px; background: #52B788; color: #fff;">{{ pagination.total if pagination else 0 }}</span>
     </div>
     <div class="table-responsive">
         <table class="table table-wine">
@@ -166,7 +166,7 @@
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="14" class="text-center" style="color: rgba(250,243,232,0.5); padding: 30px;">暂无数据</td>
+                    <td colspan="14" class="text-center" style="color: #718096; padding: 30px;">暂无数据</td>
                 </tr>
                 {% endfor %}
             </tbody>
