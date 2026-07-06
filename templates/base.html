@@ -9,31 +9,24 @@
     <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
     <style>
         /* ========== 全局背景 ========== */
         body {
             padding-top: 70px;
-            background: url('{{ url_for('static', filename='images/wine-bg.jpg') }}') no-repeat center center fixed;
-            background-size: cover;
-            color: #FAF3E8;
+            background: #F0F4F8;
+            color: #2D3748;
             font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-        }
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(45, 27, 46, 0.75);
-            z-index: -1;
         }
 
         /* ========== 导航栏 ========== */
         .navbar-wine {
-            background: linear-gradient(135deg, #2D1B2E 0%, #722F37 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
             border: none;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
         .navbar-wine .navbar-brand {
-            color: #FAF3E8 !important;
+            color: #2D6A4F !important;
             font-weight: bold;
             font-size: 20px;
             display: flex;
@@ -44,10 +37,10 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            border: 2px solid #D4AF37;
+            border: 2px solid #52B788;
         }
         .navbar-wine .navbar-nav > li > a {
-            color: rgba(250, 243, 232, 0.85) !important;
+            color: #4A5568 !important;
             font-size: 15px;
             padding: 20px 18px;
             position: relative;
@@ -60,7 +53,7 @@
             left: 50%;
             width: 0;
             height: 2px;
-            background: #D4AF37;
+            background: #52B788;
             transition: all 0.3s ease;
             transform: translateX(-50%);
         }
@@ -70,231 +63,212 @@
         }
         .navbar-wine .navbar-nav > li > a:hover,
         .navbar-wine .navbar-nav > li.active > a {
-            color: #D4AF37 !important;
+            color: #2D6A4F !important;
             background: transparent !important;
         }
         .navbar-wine .navbar-toggle {
-            border-color: rgba(250, 243, 232, 0.3);
+            border-color: rgba(82, 183, 136, 0.3);
         }
         .navbar-wine .navbar-toggle .icon-bar {
-            background-color: #FAF3E8;
+            background-color: #2D6A4F;
         }
-        .navbar-wine .navbar-right > li > a {
-            color: #D4AF37 !important;
+        .navbar-wine .navbar-text {
+            color: #4A5568 !important;
         }
         .navbar-wine .btn-logout {
-            background: linear-gradient(135deg, #722F37, #9B2335);
-            border: 1px solid #D4AF37;
-            color: #FAF3E8;
-            padding: 6px 16px;
+            background: #fff;
+            border: 1px solid #52B788;
+            color: #2D6A4F;
             border-radius: 20px;
-            margin-top: 12px;
-            margin-left: 10px;
+            padding: 6px 18px;
             transition: all 0.3s ease;
         }
         .navbar-wine .btn-logout:hover {
-            background: linear-gradient(135deg, #9B2335, #722F37);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+            background: #52B788;
+            color: #fff;
         }
 
         /* ========== 毛玻璃卡片 ========== */
         .glass-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: #ffffff;
             border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            padding: 20px;
-            margin-bottom: 20px;
+            border: 1px solid rgba(82, 183, 136, 0.15);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(82, 183, 136, 0.15);
+        }
+
         .glass-panel {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: #ffffff;
             border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            margin-bottom: 20px;
+            border: 1px solid rgba(82, 183, 136, 0.15);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
             overflow: hidden;
         }
         .glass-panel .panel-heading {
-            background: linear-gradient(135deg, #722F37, #9B2335);
-            color: #FAF3E8;
+            background: linear-gradient(135deg, #74C69D, #52B788);
+            color: #fff;
             font-weight: bold;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: none;
             padding: 15px 20px;
         }
         .glass-panel .panel-body {
             padding: 20px;
-            color: #FAF3E8;
+            color: #2D3748;
         }
 
-        /* ========== 深红渐变按钮 ========== */
+        /* ========== 按钮 ========== */
         .btn-wine {
-            background: linear-gradient(135deg, #722F37, #9B2335);
+            background: linear-gradient(135deg, #74C69D, #52B788);
             border: none;
-            color: white;
+            color: #fff;
+            border-radius: 8px;
             transition: all 0.3s ease;
         }
         .btn-wine:hover {
-            background: linear-gradient(135deg, #9B2335, #722F37);
-            box-shadow: 0 4px 16px rgba(114, 47, 55, 0.5);
-            color: white;
+            background: linear-gradient(135deg, #52B788, #2D6A4F);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(82, 183, 136, 0.3);
         }
-
-        /* ========== 金色按钮 ========== */
         .btn-gold {
-            background: linear-gradient(135deg, #D4AF37, #B8960B);
+            background: linear-gradient(135deg, #F6AD55, #ED8936);
             border: none;
-            color: #2D1B2E;
-            font-weight: bold;
-            transition: all 0.3s ease;
+            color: #fff;
+            border-radius: 8px;
         }
-        .btn-gold:hover {
-            background: linear-gradient(135deg, #E5C04A, #D4AF37);
-            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
-            color: #2D1B2E;
-        }
-
-        /* ========== 文字颜色 ========== */
-        .text-gold { color: #D4AF37 !important; }
-        .text-wine { color: #722F37 !important; }
-        .text-cream { color: #FAF3E8 !important; }
 
         /* ========== 统计卡片 ========== */
         .stat-card {
-            background: linear-gradient(135deg, #722F37 0%, #9B2335 100%);
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-            text-align: center;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(82, 183, 136, 0.15);
             transition: all 0.3s ease;
         }
         .stat-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            box-shadow: 0 8px 30px rgba(82, 183, 136, 0.2);
         }
         .stat-card .number {
             font-size: 32px;
             font-weight: bold;
-            color: #FAF3E8;
+            color: #2D6A4F;
         }
         .stat-card .label-text {
-            color: rgba(250, 243, 232, 0.8);
+            color: #4A5568;
             font-size: 14px;
             margin-top: 5px;
         }
         .stat-card .icon-gold {
-            color: #D4AF37;
+            color: #52B788;
             font-size: 24px;
             margin-bottom: 8px;
         }
 
-        /* ========== 表格美化 ========== */
+        /* ========== 表格 ========== */
         .table-wine {
             background: transparent;
-            color: #FAF3E8;
+            color: #2D3748;
         }
         .table-wine thead th {
-            background: linear-gradient(135deg, #722F37, #9B2335);
-            color: #D4AF37;
-            font-weight: bold;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: linear-gradient(135deg, #74C69D, #52B788);
+            color: #fff;
+            font-weight: 600;
+            border: none;
             padding: 12px;
         }
-        .table-wine tbody tr:nth-child(odd) {
-            background: rgba(45, 27, 46, 0.4);
+        .table-wine tbody tr {
+            background: #fff;
+            transition: all 0.2s ease;
         }
         .table-wine tbody tr:nth-child(even) {
-            background: rgba(114, 47, 55, 0.2);
+            background: #F7FAFC;
         }
         .table-wine tbody tr:hover {
-            background: rgba(212, 175, 55, 0.15);
+            background: #E8F5E9;
         }
         .table-wine td {
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 10px;
-            color: #FAF3E8;
+            border-color: #E2E8F0;
+            padding: 12px;
         }
 
         /* ========== 分页 ========== */
         .pagination-wine > li > a,
         .pagination-wine > li > span {
-            background: rgba(114, 47, 55, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            color: #FAF3E8;
+            background: #fff;
+            color: #52B788;
+            border: 1px solid #E2E8F0;
+            margin: 0 3px;
+            border-radius: 6px;
         }
         .pagination-wine > li > a:hover {
-            background: linear-gradient(135deg, #722F37, #9B2335);
-            color: #D4AF37;
-            border-color: #D4AF37;
+            background: #E8F5E9;
+            color: #2D6A4F;
+            border-color: #52B788;
         }
         .pagination-wine > .active > span {
-            background: linear-gradient(135deg, #722F37, #9B2335) !important;
-            border-color: #D4AF37 !important;
-            color: #D4AF37 !important;
-        }
-        .pagination-wine > .disabled > span {
-            background: rgba(114, 47, 55, 0.3) !important;
-            color: rgba(250, 243, 232, 0.4) !important;
-            border-color: rgba(212, 175, 55, 0.1) !important;
-        }
-
-        /* ========== 表单美化 ========== */
-        .form-control {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            color: #FAF3E8;
-            border-radius: 8px;
-        }
-        .form-control:focus {
-            border-color: #D4AF37;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
-            background: rgba(255, 255, 255, 0.15);
-            color: #FAF3E8;
-        }
-        .form-control::placeholder {
-            color: rgba(250, 243, 232, 0.5);
-        }
-        .form-control option {
-            background: #2D1B2E;
-            color: #FAF3E8;
+            background: linear-gradient(135deg, #74C69D, #52B788);
+            color: #fff;
+            border: none;
         }
 
         /* ========== 标签 ========== */
-        .label-wine-red { background: linear-gradient(135deg, #9B2335, #722F37); }
-        .label-wine-gold { background: linear-gradient(135deg, #D4AF37, #B8960B); color: #2D1B2E; }
-        .label-wine-purple { background: linear-gradient(135deg, #6B3A6F, #4A2C4E); }
-        .label-wine-green { background: linear-gradient(135deg, #5cb85c, #4cae4c); }
+        .label-wine-red {
+            background: #FED7D7;
+            color: #C53030;
+        }
+        .label-wine-gold {
+            background: #FEFCBF;
+            color: #B7791F;
+        }
+        .label-wine-green {
+            background: #C6F6D5;
+            color: #276749;
+        }
+        .label-wine-purple {
+            background: #E9D8FD;
+            color: #553C9A;
+        }
+
+        /* ========== 表单 ========== */
+        .form-control {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            color: #2D3748;
+            border-radius: 8px;
+        }
+        .form-control:focus {
+            border-color: #52B788;
+            box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.15);
+        }
+
+        /* ========== 文字颜色 ========== */
+        .text-gold { color: #52B788; }
+        .text-muted-custom { color: #718096; }
 
         /* ========== 图表容器 ========== */
         .chart-container {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: #fff;
             border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(82, 183, 136, 0.15);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             padding: 20px;
-            margin-bottom: 20px;
-        }
-        .chart-container h4 {
-            color: #D4AF37;
-            margin-bottom: 15px;
         }
 
         /* ========== Banner ========== */
         .banner-hero {
-            width: 100%;
-            height: 200px;
+            position: relative;
             border-radius: 16px;
             overflow: hidden;
             margin-bottom: 25px;
-            position: relative;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            height: 200px;
         }
         .banner-hero img {
             width: 100%;
@@ -304,33 +278,19 @@
         .banner-hero .banner-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, rgba(45,27,46,0.6), rgba(114,47,55,0.4));
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.6), rgba(82, 183, 136, 0.4));
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .banner-hero .banner-title {
-            color: #FAF3E8;
-            font-size: 32px;
+            color: #fff;
+            font-size: 28px;
             font-weight: bold;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-            letter-spacing: 4px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
-
-        /* ========== 其他 ========== */
-        .card-hover:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
-        }
-        hr {
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        .text-muted-wine {
-            color: rgba(250, 243, 232, 0.6) !important;
-        }
-
-        {% block extra_css %}{% endblock %}
     </style>
+
 </head>
 <body>
     <nav class="navbar navbar-wine navbar-fixed-top">

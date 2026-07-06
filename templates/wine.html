@@ -150,28 +150,28 @@
 
 <style>
 .wine-card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
-    backdrop-filter: blur(12px);
+    background: #fff;
     border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(82, 183, 136, 0.15);
     margin-bottom: 20px;
     overflow: hidden;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
 .wine-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-    border-color: rgba(212,175,55,0.3);
+    box-shadow: 0 8px 25px rgba(82, 183, 136, 0.15);
+    border-color: rgba(82, 183, 136, 0.3);
 }
 .wine-card-header {
-    background: linear-gradient(135deg, rgba(114,47,55,0.6), rgba(45,27,46,0.6));
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
     padding: 12px 18px;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 .wine-id {
-    color: rgba(250,243,232,0.5);
+    color: #718096;
     font-size: 13px;
 }
 .wine-type-tag {
@@ -181,12 +181,12 @@
     font-weight: 500;
 }
 .wine-type-tag.wine-red {
-    background: rgba(155,35,53,0.5);
-    color: #FFB3B3;
+    background: #FED7D7;
+    color: #C53030;
 }
 .wine-type-tag.wine-white {
-    background: rgba(212,175,55,0.3);
-    color: #FFE082;
+    background: #FEFCBF;
+    color: #B7791F;
 }
 .wine-quality-badge {
     margin-left: auto;
@@ -196,16 +196,16 @@
     font-weight: bold;
 }
 .quality-high {
-    background: rgba(76,175,80,0.3);
-    color: #A5D6A7;
+    background: #C6F6D5;
+    color: #276749;
 }
 .quality-mid {
-    background: rgba(212,175,55,0.3);
-    color: #FFE082;
+    background: #FEEBC8;
+    color: #B7791F;
 }
 .quality-low {
-    background: rgba(244,67,54,0.3);
-    color: #FFCDD2;
+    background: #FED7D7;
+    color: #C53030;
 }
 .wine-card-body {
     padding: 15px;
@@ -216,8 +216,8 @@
 .metric-item {
     text-align: center;
     padding: 8px 4px;
-    border-right: 1px solid rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-right: 1px solid #EDF2F7;
+    border-bottom: 1px solid #EDF2F7;
 }
 .metric-item:nth-child(3n) {
     border-right: none;
@@ -228,15 +228,15 @@
 .metric-value {
     font-size: 15px;
     font-weight: 600;
-    color: #FAF3E8;
+    color: #2D3748;
 }
 .metric-value.quality-num {
-    color: #D4AF37;
+    color: #2D6A4F;
     font-size: 18px;
 }
 .metric-label {
     font-size: 11px;
-    color: rgba(250,243,232,0.5);
+    color: #718096;
     margin-top: 2px;
 }
 </style>
