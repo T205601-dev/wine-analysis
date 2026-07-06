@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}数据查询 - 葡萄酒分析{% endblock %}
+
+{% block content %}
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <span class="glyphicon glyphicon-filter"></span> 筛选条件
+    </div>
+    <div class="panel-body">
+        <form method="GET" action="{{ url_for('wine_page.wine_list') }}" class="form-inline">
+            <div class="form-group" style="margin-right: 15px;">
+                <label for="wine_type" style="margin-right: 5px;">酒类型</label>
+                <select class="form-control" id="wine_type" name="wine_type">
+                    <option value="" {% if request.args.get('wine_type') == '' or not request.args.get('wine_type') %}selected{% endif %}>全部</option>
+                    <option value="1" {% if request.args.get('wine_type') == '1' %}selected{% endif %}>红葡萄酒</option>
+                    <option value="0" {% if request.args.get('wine_type') == '0' %}selected{% endif %}>白葡萄酒</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-right: 15px;">
+                <label for="quality" style="margin-right: 5px;">质量评分</label>
+                <select class="form-control" id="quality" name="quality">
+                    <option value="" {% if request.args.get('quality') == '' or not request.args.get('quality') %}selected{% endif %}>全部</option>
+                    {% for q in range(3, 10) %}
+                    <option value="{{ q }}" {% if request.args.get('quality') == q|string %}selected{% endif %}>{{ q }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <span class="glyphicon glyphicon-search"></span> 查询
+            </button>
+            <a href="{{ url_for('wine_page.wine_list') }}" class="btn btn-default">
+                <span class="glyphicon glyphicon-refresh"></span> 重置
+            </a>
+        </form>
+    </div>
+</div>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <span class="glyphicon glyphicon-list"></span> 葡萄酒数据列表
+        <span class="badge" style="margin-left: 5px;">{{ pagination.total if pagination else 0 }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>类型</th>
+                    <th>固定酸度</th>
+                    <th>挥发性酸度</th>
+                    <th>柠檬酸</th>
+                    <th>残糖</th>
+                    <th>氯化物</th>
+                    <th>游离SO2</th>
+                    <th>总SO2</th>
+                    <th>密度</th>
+                    <th>pH</th>
+                    <th>硫酸盐</th>
+                    <th>酒精度</th>
+                    <th>质量</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for wine in wines %}
+                <tr>
+                    <td>{{ wine.id }}</td>
+                    <td>
+                        {% if wine.wine_type == 1 %}
+                        <span class="label label-danger">红葡萄酒</span>
+                        {% else %}
+                        <span class="label label-warning">白葡萄酒</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ wine.fixed_acidity }}</td>
+                    <td>{{ wine.volatile_acidity }}</td>
+                    <td>{{ wine.citric_acid }}</td>
+                    <td>{{ wine.residual_sugar }}</td>
+                    <td>{{ wine.chlorides }}</td>
+                    <td>{{ wine.free_sulfur_dioxide }}</td>
+                    <td>{{ wine.total_sulfur_dioxide }}</td>
+                    <td>{{ wine.density }}</td>
+                    <td>{{ wine.pH }}</td>
+                    <td>{{ wine.sulphates }}</td>
+                    <td>{{ wine.alcohol }}</td>
+                    <td>
+                        <span class="label {% if wine.quality >= 7 %}label-success{% elif wine.quality >= 5 %}label-primary{% else %}label-default{% endif %}">
+                            {{ wine.quality }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="14" class="text-center text-muted">暂无数据</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if pagination and pagination.pages > 1 %}
+<nav aria-label="Page navigation" class="text-center">
+    <ul class="pagination">
+        {% if pagination.has_prev %}
+        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.prev_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">&laquo;</a></li>
+        {% else %}
+        <li class="disabled"><span>&laquo;</span></li>
+        {% endif %}
+
+        {% for page_num in pagination.iter_pages(left_edge=2, left_current=2, right_current=3, right_edge=2) %}
+            {% if page_num %}
+                {% if page_num == pagination.page %}
+                <li class="active"><span>{{ page_num }}</span></li>
+                {% else %}
+                <li><a href="{{ url_for('wine_page.wine_list', page=page_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">{{ page_num }}</a></li>
+                {% endif %}
+            {% else %}
+            <li class="disabled"><span>...</span></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if pagination.has_next %}
+        <li><a href="{{ url_for('wine_page.wine_list', page=pagination.next_num, wine_type=request.args.get('wine_type'), quality=request.args.get('quality')) }}">&raquo;</a></li>
+        {% else %}
+        <li class="disabled"><span>&raquo;</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

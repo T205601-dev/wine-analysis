@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 葡萄酒分析{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-6">
+        <div class="stat-card">
+            <div class="number">{{ total }}</div>
+            <div class="label-text">总样本数</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-4 col-xs-6">
+        <div class="stat-card">
+            <div class="number" style="color:#d9534f;">{{ red_count }}</div>
+            <div class="label-text">红葡萄酒</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-4 col-xs-6">
+        <div class="stat-card">
+            <div class="number" style="color:#f0ad4e;">{{ white_count }}</div>
+            <div class="label-text">白葡萄酒</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-4 col-xs-6">
+        <div class="stat-card">
+            <div class="number" style="color:#5cb85c;">{{ avg_quality }}</div>
+            <div class="label-text">平均质量</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-4 col-xs-6">
+        <div class="stat-card">
+            <div class="number" style="color:#5bc0de;">{{ pred_count }}</div>
+            <div class="label-text">预测次数</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="chart-container">
+            <h4 class="text-center">质量分布</h4>
+            <div id="qualityChart" style="width: 100%; height: 400px;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var qualityChart = echarts.init(document.getElementById('qualityChart'));
+    var qualityData = {{ quality_data | tojson }};
+    
+    var option = {
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: {
+            type: 'category',
+            data: qualityData.map(function(item) { return item.quality; }),
+            name: '质量评分',
+            nameLocation: 'middle',
+            nameGap: 30
+        },
+        yAxis: {
+            type: 'value',
+            name: '样本数量',
+            nameLocation: 'middle',
+            nameGap: 50
+        },
+        series: [{
+            data: qualityData.map(function(item) { return item.count; }),
+            type: 'bar',
+            itemStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: '#83bff6' },
+                    { offset: 0.5, color: '#188df0' },
+                    { offset: 1, color: '#188df0' }
+                ])
+            },
+            barWidth: '60%'
+        }]
+    };
+    qualityChart.setOption(option);
+    window.addEventListener('resize', function() { qualityChart.resize(); });
+</script>
+{% endblock %}

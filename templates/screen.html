@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大屏展示 - 葡萄酒质量分析系统</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <style>
+        body {
+            background-color: #0a0e27;
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow-x: hidden;
+        }
+        .screen-header {
+            text-align: center;
+            padding: 15px 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(0,150,255,0.2) 50%, transparent 100%);
+            border-bottom: 1px solid rgba(0,150,255,0.3);
+            margin-bottom: 15px;
+        }
+        .screen-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+        .metric-card {
+            background: rgba(0,50,100,0.3);
+            border: 1px solid rgba(0,150,255,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .metric-card .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        .metric-card .label-text {
+            color: #8aa;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .chart-box {
+            background: rgba(0,30,60,0.4);
+            border: 1px solid rgba(0,150,255,0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .chart-title {
+            color: #00d4ff;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            padding-left: 8px;
+            border-left: 3px solid #00d4ff;
+        }
+        .data-table {
+            width: 100%;
+            font-size: 13px;
+        }
+        .data-table th {
+            background: rgba(0,100,200,0.3);
+            color: #00d4ff;
+            padding: 8px;
+            border: 1px solid rgba(0,150,255,0.2);
+        }
+        .data-table td {
+            padding: 6px 8px;
+            border: 1px solid rgba(0,150,255,0.1);
+            color: #ccc;
+        }
+        .data-table tr:hover td {
+            background: rgba(0,100,200,0.2);
+        }
+        .small-chart {
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="screen-header">
+            <h1>葡萄酒质量分析系统</h1>
+        </div>
+
+        <div class="row">
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number">{{ total }}</div>
+                    <div class="label-text">总样本数</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number" style="color:#ff6b6b;">{{ avg_quality }}</div>
+                    <div class="label-text">平均质量</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number" style="color:#feca57;">{{ red_count }}</div>
+                    <div class="label-text">红葡萄酒</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number" style="color:#48dbfb;">{{ white_count }}</div>
+                    <div class="label-text">白葡萄酒</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number" style="color:#1dd1a1;">{{ pred_count }}</div>
+                    <div class="label-text">预测次数</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <div class="metric-card">
+                    <div class="number" style="color:#ff9ff3;">{{ model_count }}</div>
+                    <div class="label-text">模型数量</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">质量分布</div>
+                    <div id="qualityChart" style="height: 250px;"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">酒类型占比</div>
+                    <div id="typeChart" style="height: 220px;"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-box">
+                    <div class="chart-title">最近预测记录</div>
+                    <div style="max-height: 490px; overflow-y: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>类型</th>
+                                    <th>酒精度</th>
+                                    <th>预测质量</th>
+                                    <th>实际质量</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pred in recent_preds %}
+                                <tr>
+                                    <td>{{ pred.created_at }}</td>
+                                    <td>
+                                        {% if pred.wine_type == 1 %}
+                                        <span style="color:#ff6b6b;">红葡萄酒</span>
+                                        {% else %}
+                                        <span style="color:#feca57;">白葡萄酒</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ pred.alcohol }}</td>
+                                    <td><span style="color:#00d4ff;">{{ pred.pred_quality }}</span></td>
+                                    <td>
+                                        {% if pred.real_quality is not none %}
+                                        {{ pred.real_quality }}
+                                        {% else %}
+                                        <span style="color:#666;">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center" style="color:#666;">暂无预测记录</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">固定酸度分布</div>
+                    <div id="faChart" class="small-chart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">挥发性酸度分布</div>
+                    <div id="vaChart" class="small-chart"></div>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-title">柠檬酸分布</div>
+                    <div id="caChart" class="small-chart"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">残糖分布</div>
+                    <div id="rsChart" class="small-chart"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">氯化物分布</div>
+                    <div id="clChart" class="small-chart"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">酒精度分布</div>
+                    <div id="alChart" class="small-chart"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="chart-box">
+                    <div class="chart-title">pH分布</div>
+                    <div id="phChart" class="small-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var commonOption = {
+            grid: { top: 20, right: 15, bottom: 25, left: 40 },
+            tooltip: { trigger: 'axis' },
+            textStyle: { color: '#aaa' }
+        };
+
+        // 质量分布柱状图
+        var qualityChart = echarts.init(document.getElementById('qualityChart'));
+        qualityChart.setOption({
+            ...commonOption,
+            xAxis: {
+                type: 'category',
+                data: {{ quality_x | tojson }},
+                axisLine: { lineStyle: { color: '#444' } },
+                axisLabel: { color: '#aaa', fontSize: 11 }
+            },
+            yAxis: {
+                type: 'value',
+                axisLine: { lineStyle: { color: '#444' } },
+                splitLine: { lineStyle: { color: '#222' } },
+                axisLabel: { color: '#aaa', fontSize: 11 }
+            },
+            series: [{
+                data: {{ quality_y | tojson }},
+                type: 'bar',
+                itemStyle: { color: '#00d4ff' },
+                barWidth: '50%'
+            }]
+        });
+
+        // 酒类型饼图
+        var typeChart = echarts.init(document.getElementById('typeChart'));
+        typeChart.setOption({
+            tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+            series: [{
+                type: 'pie',
+                radius: ['40%', '70%'],
+                center: ['50%', '50%'],
+                data: {{ type_data | tojson }},
+                label: { color: '#aaa', fontSize: 12 },
+                itemStyle: {
+                    color: function(params) {
+                        var colors = ['#feca57', '#ff6b6b'];
+                        return colors[params.dataIndex] || '#00d4ff';
+                    }
+                }
+            }]
+        });
+
+        // 属性分布图
+        function createBarChart(domId, xData, yData, color) {
+            var chart = echarts.init(document.getElementById(domId));
+            chart.setOption({
+                ...commonOption,
+                xAxis: {
+                    type: 'category',
+                    data: xData,
+                    axisLine: { lineStyle: { color: '#444' } },
+                    axisLabel: { color: '#aaa', fontSize: 10, interval: 'auto' }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLine: { lineStyle: { color: '#444' } },
+                    splitLine: { lineStyle: { color: '#222' } },
+                    axisLabel: { color: '#aaa', fontSize: 10 }
+                },
+                series: [{
+                    data: yData,
+                    type: 'bar',
+                    itemStyle: { color: color || '#00d4ff' },
+                    barWidth: '60%'
+                }]
+            });
+            return chart;
+        }
+
+        createBarChart('faChart', {{ fa_x | tojson }}, {{ fa_y | tojson }}, '#1dd1a1');
+        createBarChart('vaChart', {{ va_x | tojson }}, {{ va_y | tojson }}, '#ff6b6b');
+        createBarChart('caChart', {{ ca_x | tojson }}, {{ ca_y | tojson }}, '#feca57');
+        createBarChart('rsChart', {{ rs_x | tojson }}, {{ rs_y | tojson }}, '#48dbfb');
+        createBarChart('clChart', {{ cl_x | tojson }}, {{ cl_y | tojson }}, '#ff9ff3');
+        createBarChart('alChart', {{ al_x | tojson }}, {{ al_y | tojson }}, '#00d4ff');
+        createBarChart('phChart', {{ ph_x | tojson }}, {{ ph_y | tojson }}, '#54a0ff');
+
+        window.addEventListener('resize', function() {
+            qualityChart.resize();
+            typeChart.resize();
+            echarts.getInstanceByDom(document.getElementById('faChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('vaChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('caChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('rsChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('clChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('alChart')).resize();
+            echarts.getInstanceByDom(document.getElementById('phChart')).resize();
+        });
+    </script>
+</body>
+</html>

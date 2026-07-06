@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 葡萄酒质量分析系统</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap-theme.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .login-title h2 {
+            margin-top: 0;
+            font-weight: bold;
+        }
+        .form-group label {
+            font-weight: normal;
+            color: #555;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #337ab7;
+            border-color: #2e6da4;
+        }
+        .btn-login:hover {
+            background-color: #286090;
+            border-color: #204d74;
+        }
+        .alert-danger {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="login-title">
+            <h2>葡萄酒质量分析系统</h2>
+            <p class="text-muted">请登录您的账户</p>
+        </div>
+        <form method="POST" action="{{ url_for('login_page.login') }}">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" class="form-control" id="username" name="name" placeholder="请输入用户名" required>
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" class="form-control" id="password" name="pwd" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-login">登录</button>
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                {{ error }}
+            </div>
+            {% endif %}
+        </form>
+        <div class="text-center" style="margin-top: 15px;">
+            还没有账户？<a href="{{ url_for('login_page.register') }}">立即注册</a>
+        </div>
+    </div>
+</body>
+</html>

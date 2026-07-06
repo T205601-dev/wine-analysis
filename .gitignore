@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+.env
+.venv/
+venv/
+*.db
+wine.db
+models_saved/
+*.pkl
